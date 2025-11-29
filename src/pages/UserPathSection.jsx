@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { handleLogout } from '../utils/logoutHandler';
 import userPathsData from '../data/userPaths.json';
 import topicsData from '../data/topics.json';
 import membersData from '../data/members.json';
@@ -23,6 +24,13 @@ const UserPathSection = () => {
   const [topics, setTopics] = useState([]);
 
   useEffect(() => {
+    // Check authentication
+    const token = localStorage.getItem('token');
+    if (!token) {
+      navigate('/', { replace: true });
+      return;
+    }
+
     // Find the current path data
     const path = userPathsData.find(p => p.id === pathId);
     setCurrentPath(path);
@@ -55,13 +63,22 @@ const UserPathSection = () => {
           <span className="header-icon">{currentPath.icon}</span>
           <h1 className="header-title">{currentPath.name} Path</h1>
         </div>
-        <button 
-          className="btn-home"
-          onClick={() => navigate('/')}
-          aria-label="Go to home"
-        >
-          🏠
-        </button>
+        <div className="header-actions">
+          <button 
+            className="btn-home"
+            onClick={() => navigate('/')}
+            aria-label="Go to home"
+          >
+            🏠
+          </button>
+          <button 
+            className="btn-logout"
+            onClick={() => handleLogout(navigate)}
+            aria-label="Logout"
+          >
+            🚪 Logout
+          </button>
+        </div>
       </header>
 
       <div className="section-container">
@@ -74,16 +91,16 @@ const UserPathSection = () => {
           
           {/* YouTube Video Embed */}
           <div className="video-container">
-            <div className="video-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                title="Constitution of India - Educational Video"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                aria-label="Educational video about Indian Constitution"
-              ></iframe>
-            </div>
+          <div className="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/WsJZ2BvtBaM?si=wWoFy_MsHwhKlwx3"
+              title="Constitution of India - Educational Video"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              aria-label="Educational video about Indian Constitution"
+            ></iframe>
+          </div>
           </div>
 
           {/* Members Banner */}

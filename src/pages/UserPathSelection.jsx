@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { handleLogout } from '../utils/logoutHandler';
 import userPathsData from '../data/userPaths.json';
 import './UserPathSelection.css';
 
@@ -10,6 +11,15 @@ import './UserPathSelection.css';
  */
 const UserPathSelection = () => {
   const navigate = useNavigate();
+
+  // Check if user is authenticated
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      // Redirect to login if not authenticated
+      navigate('/', { replace: true });
+    }
+  }, [navigate]);
 
   const handlePathSelect = (pathId) => {
     navigate(`/path/${pathId}`);
@@ -22,16 +32,23 @@ const UserPathSelection = () => {
         <div className="path-header">
           <button 
             className="btn-back"
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/home')}
             aria-label="Go back to home"
           >
             ← Back
           </button>
           <h1 className="path-title">Choose Your Path</h1>
-          <p className="path-subtitle">
-            Select the learning path that best suits your age group and interests
-          </p>
+          <button 
+            className="btn-logout"
+            onClick={() => handleLogout(navigate)}
+            aria-label="Logout"
+          >
+            🚪 Logout
+          </button>
         </div>
+        <p className="path-subtitle">
+          Select the learning path that best suits your age group and interests
+        </p>
 
         {/* User Path Cards */}
         <div className="path-cards">

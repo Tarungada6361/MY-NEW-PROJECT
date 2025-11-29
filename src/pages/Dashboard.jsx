@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { handleLogout } from '../utils/logoutHandler';
 import './Dashboard.css';
 
 /**
@@ -9,18 +10,33 @@ import './Dashboard.css';
 const Dashboard = () => {
   const navigate = useNavigate();
 
+  // Check if user is authenticated
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      navigate('/', { replace: true });
+    }
+  }, [navigate]);
+
   return (
     <div className="dashboard">
       <div className="dashboard-container">
         <header className="dashboard-header">
           <button 
             className="btn-back"
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/home')}
             aria-label="Back to home"
           >
             ← Back
           </button>
           <h1 className="dashboard-title">Dashboard</h1>
+          <button 
+            className="btn-logout"
+            onClick={() => handleLogout(navigate)}
+            aria-label="Logout"
+          >
+            🚪 Logout
+          </button>
         </header>
 
         <div className="dashboard-content">

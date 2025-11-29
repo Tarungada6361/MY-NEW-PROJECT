@@ -16,6 +16,7 @@
 
 /* Reset and Base Styles */
 * {
+  
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -240,3 +241,4 @@ h3 { font-size: 1.5rem; }
   outline: 3px solid var(--accent-color);
   outline-offset: 2px;
 }
+

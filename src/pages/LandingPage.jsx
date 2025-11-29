@@ -39,6 +39,15 @@ const LandingPage = () => {
         <div className="cta-buttons">
           <button 
             className="btn btn-primary btn-large"
+            onClick={() => navigate('/login')}
+            aria-label="Login to Samvidhan Gyan"
+          >
+            <span className="btn-icon">🔐</span>
+            Login / Sign Up
+          </button>
+          
+          <button 
+            className="btn btn-secondary btn-large"
             onClick={() => navigate('/choose-path')}
             aria-label="Get Started with Samvidhan Gyan"
           >

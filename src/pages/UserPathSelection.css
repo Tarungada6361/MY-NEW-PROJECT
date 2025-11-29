@@ -13,13 +13,16 @@
 .path-header {
   text-align: center;
   margin-bottom: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   position: relative;
 }
 
 .path-header .btn-back {
-  position: absolute;
-  left: 0;
-  top: 0;
+  position: relative;
+  left: auto;
+  top: auto;
 }
 
 .path-title {
@@ -209,3 +212,27 @@
     font-size: 1.5rem;
   }
 }
+
+/* Logout Button Styles */
+.btn-logout {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+.btn-logout:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+}
+
+.btn-logout:active {
+  transform: translateY(0);
+}
+
